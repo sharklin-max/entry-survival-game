@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SALT TIDE — Herd the Tide, Cure the Dark</title>
+<meta name="viewport" content="width=1280">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="topbar">
+    <span id="hud-day">Day 1 / 7</span>
+    <span id="hud-clock">08:00 · Day</span>
+    <span id="hud-tide" class="tide low">LOW TIDE</span>
+    <span id="hud-objective">Survive to the dawn of Day 8 — salt is life, fire is safety.</span>
+  </div>
+
+  <div id="stats">
+    <div class="stat"><span class="label">Health</span><div class="track"><div class="fill" id="bar-hp" style="width:100%"></div></div><span class="val" id="val-hp">100</span></div>
+    <div class="stat"><span class="label">Hunger</span><div class="track"><div class="fill" id="bar-hunger" style="width:100%"></div></div><span class="val" id="val-hunger">100</span></div>
+    <div class="stat"><span class="label">Warmth</span><div class="track"><div class="fill" id="bar-warmth" style="width:100%"></div></div><span class="val" id="val-warmth">100</span></div>
+    <div id="torch-state">Bare hands</div>
+  </div>
+
+  <div id="hud-medals"></div>
+
+  <div id="toasts"></div>
+
+  <div id="hotbar">
+    <div class="slot" id="inv-wood"><span class="glyph" style="background:#a4713d">W</span><span class="name">Wood</span><span class="count">0</span></div>
+    <div class="slot" id="inv-stone"><span class="glyph" style="background:#9aa0a8">S</span><span class="name">Stone</span><span class="count">0</span></div>
+    <div class="slot" id="inv-reed"><span class="glyph" style="background:#7fae4e">R</span><span class="name">Reed</span><span class="count">0</span></div>
+    <div class="slot" id="inv-berry"><span class="glyph" style="background:#c65b7c">B</span><span class="name">Berry</span><span class="count">0</span></div>
+    <div class="slot" id="inv-clam"><span class="glyph" style="background:#d8c9a3">C</span><span class="name">Clam</span><span class="count">0</span></div>
+    <div class="slot" id="inv-salt"><span class="glyph" style="background:#f2f0e6">◊</span><span class="name">Salt</span><span class="count">0</span></div>
+    <div class="slot" id="inv-hide"><span class="glyph" style="background:#8a6b4f">H</span><span class="name">Hide</span><span class="count">0</span></div>
+    <div class="slot ration" id="inv-ration"><span class="glyph" style="background:#d8c9a3">≋</span><span class="name">Ration (R)</span><span class="count">0</span></div>
+  </div>
+
+  <div id="hud-score">Gathered 0 · Crafted 0 · Built 0 · Kills 0</div>
+  <button id="craft-toggle">Craft (C)</button>
+
+  <div id="craft-panel">
+    <h2>Craft &amp; Build — 12 recipes</h2>
+    <div class="hint">Keys 1–9, 0, -, = craft · click a building recipe, then click the ground to raise it · Esc refunds</div>
+    <div id="craft-list"></div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel">
+      <h1>SALT TIDE</h1>
+      <h2>Herd the tide, cure the dark — 7 days on the drowned marsh of Greysalt</h2>
+      <p>The tide comes in twice a day and takes the mudflats with it. Clams and salt
+      crusts show only at low tide; fog wraiths ride the high tide at night, and mire
+      hounds hunt after dark. Salt is everything: it keeps food, heals, and holds the
+      fog back. Fire is the other half of living.</p>
+      <p class="rules">
+        <b>WASD / arrows</b> move &nbsp;·&nbsp; <b>Click</b> gather, fight, use buildings<br>
+        <b>C</b> craft — 12 recipes, 6 buildings &nbsp;·&nbsp; <b>R</b> eat a dried ration &nbsp;·&nbsp; <b>M</b> mute<br>
+        <b>Low tide</b> gather clams &amp; salt on the mudflats &nbsp;·&nbsp; <b>Night</b> stay by the fire<br>
+        <b>Win:</b> live to the dawn of Day 8 &nbsp;·&nbsp; <b>Medals:</b> First Salt · Night One · Three Builds · Hound Slayer · Tide Master · Seven Days
+      </p>
+      <button id="start-btn">Begin Day 1</button>
+      <p class="fine">A complete survival game: day &amp; night, health &amp; hunger &amp; warmth, inventory, gathering, building, and things that hunt you.</p>
+    </div>
+  </div>
+</div>
+
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/world.js"></script>
+<script src="src/player.js"></script>
+<script src="src/enemies.js"></script>
+<script src="src/craft.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
