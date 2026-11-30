@@ -4,7 +4,7 @@
 // buildDossier from vendor/makefun-game.ts, exactly as the kit requires.
 // No network, no secrets, no reading outside this repository.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -30,8 +30,27 @@ const shotsDir = join(repoRoot, 'screenshots');
 if (!existsSync(join(gameDir, 'index.html'))) fail('game/index.html is missing');
 if (!existsSync(shotsDir)) fail('screenshots/ is missing');
 
-rmSync(outDir, { recursive: true, force: true });
+// Clear only the output directory's contents, never the directory itself:
+// the grading sandbox owns /output and the program's user cannot remove,
+// rename or chmod it, so rmSync(outDir) dies with EACCES and exit 1.
+// Entries are chmodded writable first: cpSync preserves the read-only
+// modes of the repository, so a second run could not delete the first
+// run's output without this.
+function makeWritable(path: string): void {
+  const stat = lstatSync(path);
+  if (stat.isDirectory()) {
+    for (const entry of readdirSync(path)) makeWritable(join(path, entry));
+    chmodSync(path, 0o755);
+  } else {
+    chmodSync(path, 0o666);
+  }
+}
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  const path = join(outDir, entry);
+  makeWritable(path);
+  rmSync(path, { recursive: true, force: true });
+}
 cpSync(gameDir, join(outDir, 'game'), { recursive: true });
 cpSync(shotsDir, join(outDir, 'screenshots'), { recursive: true });
 
